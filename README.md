@@ -2,7 +2,7 @@
 
 A Power BI dashboard and case study on daily public transport ridership in Malaysia. It tests where and when a transit operator should focus capacity: which modes carry the most riders, and how much demand drops at weekends.
 
-!\[Dashboard overview](images/01\_case\_study.png)
+![Dashboard overview](images/01_case_study.png)
 
 ## Business question
 
@@ -46,13 +46,13 @@ Rail carries the majority of daily ridership and has a much higher weekday than 
 |Trend: 7-Day Average|7-day average daily ridership for the four core rail lines (LRT Ampang, LRT Kelana Jaya, MRT Kajang, KL Monorail), 1 Jan 2019 to 31 Oct 2026. These lines report for the whole period, so the trend is not distorted by new services entering the data|
 |Trend: Bus vs Rail|7-day average daily ridership for Bus and Rail, 1 Jan 2024 to 31 Oct 2026, excluding LRT Shah Alam. Starts in 2024 because every other service is reporting by then, so the lines are not distorted by new services entering the data|
 
-!\[Year-on-Year page](images/03\_year\_on\_year.png)
-!\[7-day average trend](images/04\_trend\_7\_day\_average.png)
-!\[Bus vs Rail trend](images/05\_trend\_bus\_vs\_rail.png)
+![Year-on-Year page](images/03_year_on_year.png)
+![7-day average trend](images/04_trend_7_day_average.png)
+![Bus vs Rail trend](images/05_trend_bus_vs_rail.png)
 
 ## Data
 
-* **Source:** "Daily Public Transport Ridership" (`ridership\_headline`) on \[data.gov.my](https://data.gov.my/data-catalogue/ridership\_headline), published by Prasarana and KTMB, updated monthly
+* **Source:** "Daily Public Transport Ridership" (`ridership_headline`) on [data.gov.my](https://data.gov.my/data-catalogue/ridership_headline), published by Prasarana and KTMB, updated monthly
 * **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 * **Coverage:** 1 Jan 2019 to 31 Oct 2026 (2,861 daily rows), 14 services in a wide file (date plus one column per service)
 * **Downloaded:** 2026-11-23
@@ -72,28 +72,28 @@ Rail carries the majority of daily ridership and has a much higher weekday than 
 ## Data preparation (Power Query)
 
 1. Loaded the CSV, promoted headers and set data types.
-2. **Fixed a source error:** the row for 14 Jan 2019 was labelled 2019-01-01, creating a duplicate date. Dates were rebuilt from row order (`Date.AddDays(#date(2019,1,1), \[Index])`) and the last date was verified as 31 Oct 2026.
+2. **Fixed a source error:** the row for 14 Jan 2019 was labelled 2019-01-01, creating a duplicate date. Dates were rebuilt from row order (`Date.AddDays(#date(2019,1,1), [Index])`) and the last date was verified as 31 Oct 2026.
 3. Unpivoted the service columns into `date`, `Attribute`, `Value` (40,054 rows = 2,861 days x 14 services).
 4. **Kept nulls as nulls.** A blank means "not reported", never zero. Reporting days are counted with a count of `Value`.
-5. Built a `service\_coverage\_check` query (first date, last date and row count per service). It is not loaded to the model.
+5. Built a `service_coverage_check` query (first date, last date and row count per service). It is not loaded to the model.
 
 ## Data model
 
 |Table|Purpose|
 |-|-|
-|`ridership\_daily` (fact)|Daily ridership per service: `date`, `Attribute` (service), `Value`|
-|`service\_lookup` (dimension)|`service\_name`, `service\_code`, `mode`, `mode\_group`, `operator`, `region`|
-|`date\_table` (dimension)|Calculated table (1 Jan 2019 to 31 Dec 2026): `date`, `year`, `month\_num`, `month\_name`, `year\_month`, `weekday\_num`, `weekday\_name`, `day\_type` (Weekday/Weekend), `ytd\_flag`|
-|`\_measures`|DAX measures|
+|`ridership_daily` (fact)|Daily ridership per service: `date`, `Attribute` (service), `Value`|
+|`service_lookup` (dimension)|`service_name`, `service_code`, `mode`, `mode_group`, `operator`, `region`|
+|`date_table` (dimension)|Calculated table (1 Jan 2019 to 31 Dec 2026): `date`, `year`, `month_num`, `month_name`, `year_month`, `weekday_num`, `weekday_name`, `day_type` (Weekday/Weekend), `ytd_flag`|
+|`_measures`|DAX measures|
 
 It is a star schema with two active one-to-many relationships, each filtering from the dimension to the fact table in a single direction:
 
 |From (many)|To (one)|
 |-|-|
-|`ridership\_daily\[Attribute]`|`service\_lookup\[service\_code]`|
-|`ridership\_daily\[date]`|`date\_table\[date]`|
+|`ridership_daily[Attribute]`|`service_lookup[service_code]`|
+|`ridership_daily[date]`|`date_table[date]`|
 
-!\[Data model](images/06\_model\_view.png)
+![Data model](images/06_model_view.png)
 
 **Key measures:** total ridership, average daily ridership, share of window, weekday and weekend averages, weekday/weekend ratio, MoM %, YoY % (including a Jan-Oct like-for-like version for 2026 year-to-date), 7-day moving average, reporting days.
 
@@ -103,8 +103,8 @@ It is a star schema with two active one-to-many relationships, each filtering fr
 * 2026 totals cover Jan-Oct only, so the plain year-on-year figure for 2026 (-15.2%) compares a partial year with a full year. The like-for-like Jan-Oct comparison is +2.4%.
 * Share by mode uses a fixed window (1 Jan 2024 to 31 Mar 2026) and excludes LRT Shah Alam.
 * 2026 is year to date (Jan-Oct). Year-on-year comparisons use Jan-Oct against Jan-Oct, never a partial year against a full year.
-* Weekend is defined as Saturday and Sunday (`day\_type` in `date\_table`). There is no public holiday flag, so a public holiday that falls on Monday to Friday counts as a weekday. This slightly lowers the weekday average and so slightly understates the weekday/weekend gap.
-* `ytd\_flag` in `date\_table` marks dates up to the latest reporting day (31 Oct) in each year, so 2026 year-to-date is compared like for like with the same Jan-Oct span of earlier years.
+* Weekend is defined as Saturday and Sunday (`day_type` in `date_table`). There is no public holiday flag, so a public holiday that falls on Monday to Friday counts as a weekday. This slightly lowers the weekday average and so slightly understates the weekday/weekend gap.
+* `ytd_flag` in `date_table` marks dates up to the latest reporting day (31 Oct) in each year, so 2026 year-to-date is compared like for like with the same Jan-Oct span of earlier years.
 
 ## Limitations
 
@@ -118,10 +118,10 @@ It is a star schema with two active one-to-many relationships, each filtering fr
 
 ```
 .
-├── 01\_raw/          Source CSV (01\_raw\_ridership\_headline\_2026-11-23)
-├── 03\_dashboard/    my\_transport\_ridership\_dashboard.pbix
-├── 04\_docs/         Project log and case study notes
-├── 05\_exports/      Exported PDF of the dashboard
+├── 01_raw/          Source CSV (01_raw_ridership_headline_2026-11-23)
+├── 03_dashboard/    my_transport_ridership_dashboard.pbix
+├── 04_docs/         Project log and case study notes
+├── 05_exports/      Exported PDF of the dashboard
 ├── images/          Screenshots used in this README
 └── README.md
 ```
@@ -129,8 +129,8 @@ It is a star schema with two active one-to-many relationships, each filtering fr
 ## How to open
 
 1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (Windows).
-2. Open `03\_dashboard/my\_transport\_ridership\_dashboard.pbix`.
-3. If Power BI cannot find the data, go to **Transform data > Data source settings** and point the source to `01\_raw/01\_raw\_ridership\_headline\_2026-11-23.csv`.
+2. Open `03_dashboard/my_transport_ridership_dashboard.pbix`.
+3. If Power BI cannot find the data, go to **Transform data > Data source settings** and point the source to `01_raw/01_raw_ridership_headline_2026-11-23.csv`.
 
 
 
