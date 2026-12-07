@@ -4,6 +4,8 @@ A Power BI dashboard and case study on daily public transport ridership in Malay
 
 ![Dashboard overview](images/01_case_study.png)
 
+![Case Study 2](images/02_case_study_2.png)
+
 ## Business question
 
 > Where and when should a Malaysian transit operator focus capacity and service planning: which modes carry the most riders, and how much does demand drop at weekends?
