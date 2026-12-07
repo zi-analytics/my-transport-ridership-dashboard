@@ -1,0 +1,41 @@
+.BUSINESS QUESTION (v1, locked 2026-11-30)
+
+Question:
+Where and when should a Malaysian transit operator focus capacity and
+service planning: which modes carry the most riders, and how much does
+demand drop at weekends?
+
+Decision-maker:
+Head of Operations / Network Planning.
+
+Hypothesis:
+Rail (LRT, MRT, KTM Komuter) carries the majority of daily ridership,
+and its weekday ridership is much higher than its weekend ridership.
+Bus ridership is lower and varies less between weekdays and weekends.
+
+Test window:
+1 Jan 2024 to 31 Mar 2026, using services that report for the whole
+window (excludes LRT Shah Alam). Trend views use the four core rail
+lines, 1 Jan 2019 to 31 Oct 2026.
+
+Supported if:
+- Rail holds more than 50% of total ridership in the test window, AND
+- Rail weekday average is at least 1.5x its weekend average, AND
+- The bus weekday/weekend ratio is closer to 1.0 than the rail ratio.
+
+Challenged if:
+- Rail's share is 50% or lower, OR
+- The rail weekday/weekend ratio is below 1.5x, OR
+- Bus shows a weekday/weekend gap as large as rail's.
+
+Recommendation options:
+- Prioritise weekday peak capacity on rail.
+- Rebalance service toward weekends or buses.
+- Hold current allocation.
+
+Limits to state in the case study:
+- Daily totals only: no station, hour or direction detail.
+- Services start reporting at different dates, so jumps in the total
+  reflect new reporting, not demand.
+- LRT Shah Alam is not reported for 1-31 May 2026 (cause unknown).
+- Ridership counts trips, not unique people.

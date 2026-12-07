@@ -1,0 +1,26 @@
+# Project log: MY Public Transport Ridership
+
+2026-11-23  Scrapped TV series project: Netflix engagement data only available as top-10 graphics.
+2026-11-23  Chose data.gov.my Daily Public Transport Ridership (Prasarana and KTMB, CC BY 4.0).
+2026-11-23  Downloaded 01_raw_ridership_headline_2026-11-23.
+2026-11-23  Data check: 2,861 daily rows, 1 Jan 2019 to 31 Oct 2026. One duplicate date found (see below).
+2026-11-23  Buses report from 1 Jan 2022 only; blank before that = not reported (null), not zero.
+2026-11-23  LRT Shah Alam: from 1 Apr 2026, 183 rows vs 214 expected. 31 days missing as ONE BLOCK: 1 May 2026 to 31 May 2026 (dates shown month/day/year). Treat as not reported, never zero.
+2026-11-23  Issue: source row for 14 Jan 2019 labelled 2019-01-01 (duplicate date). Fixed in Power Query by rebuilding dates from row order (Index + Date.AddDays). Last date verified as 31 Oct 2026.
+2026-11-23  Power Query: unpivoted service columns (date, Attribute, Value). Value typed Whole number. Nulls kept.
+2026-11-23  Service start dates: core rail Jan 2019; ETS/Intercity/Komuter Utara 15 Oct 2020; buses 1 Jan 2022; MRT Putrajaya 16 Jun 2022; Tebrau 19 Jun 2022; Komuter 10 Sep 2023; Shah Alam 1 Apr 2026.
+2026-11-23  Loaded to Power BI: ridership_daily, 40,054 rows (2,861 days x 14 services). service_coverage_check kept in Power Query, load disabled.
+2026-11-23  Saved my_transport_ridership_dashboard_v1.pbix. Folder structure created.
+2026-11-23  Handover note 01 prepared for new chat. Next: service lookup table, date table, measures.
+2026-11-23  Decision: total ridership jumps when services enter the data. Treat as new reporting, not demand. Use like-for-like services (4 core rail lines) for trends and YoY.
+2026-11-23  Decision: share-by-service window 1 Jan 2024 to 31 Mar 2026, excluding Shah Alam. 2026 is year to date (Jan-Oct).
+2026-11-29  Folder structure created (01_raw to 05_exports). Files moved in. Data source re-pointed to 01_raw, refresh works.
+2026-11-29  Handover note 01 saved in 04_docs. Next: lock business question, service lookup table, date table, measures.
+2026-11-30  Business question and decision rule locked before analysis. Test window 1 Jan 2024 to 31 Mar 2026, excluding LRT Shah Alam. Hypothesis threshold: rail weekday/weekend ratio of at least 1.5x.
+2026-11 (day not recorded)  Built service_lookup (service_name, service_code, mode, mode_group, operator, region) and date_table (calculated, 2019-01-01 to 2026-12-31). Created relationships: ridership_daily[Attribute] to service_lookup[service_code] and ridership_daily[date] to date_table[date] (many-to-one, single direction, active).
+2026-12-07  Fix: Page 4 trend chart now filtered to the 4 core rail lines (KL Monorail, LRT Ampang, LRT Kelana Jaya, MRT Kajang). Before, it averaged all services despite the title. Old PDF and screenshots replaced.
+2026-12-07  Added page 5, Trend: Bus vs Rail (7-day average, from 1 Jan 2024, excluding LRT Shah Alam, Y-axis starts at 0). Dashboard now has 5 pages.
+2026-12-07  Renamed dashboard file to the unsuffixed name my_transport_ridership_dashboard.pbix. Older v1, v2, v3 files stay local only.
+2026-12-07  Repo housekeeping: README.md placed in the project root; images folder created; business question file renamed to business_question_v1_locked_2026-11-30.txt; handover notes and anchor prompt moved out of 04_docs to a private_notes folder outside the project (not uploaded).
+2026-12-07  Retook all dashboard screenshots from the corrected file: 01_case_study, 02_case_study_2, 03_year_on_year, 04_trend_7_day_average, 05_trend_bus_vs_rail, 06_model_view (PNG, numbered in page order, model view last).
+2026-12-07  README finalised: all five pages with screenshots, dataset link added, partial-year (-15.2%) vs like-for-like Jan-Oct (+2.4%) wording made consistent.
